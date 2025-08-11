@@ -143,13 +143,13 @@ case "$@" in
   g|o)                 open "$HOME/usr/bin/functions/completion";;
   auto_hot_key)        open "$HOME/usr/bin/config/";;
   cloud)               if [ "${CYGWIN}" = "" ]; then
-                         open "$HOME/Dropbox/"
+                         open "~/Documents/Cloud/"
                        else
                          open "$HOME/Documents/Cloud"
                        fi;;
   data)                handle_it "C:/users/gsisson/Documents/HOME/DATA";;
   dropbox)             if [ "${CYGWIN}" = "" ]; then
-                         handle_it "$HOME/Documents/Cloud/Dropbox"
+                         handle_it "$HOME/Dropbox"
                        else
                          handle_it "C:\Users\gsisson\Dropbox"
                        fi;;
