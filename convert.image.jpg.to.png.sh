@@ -49,6 +49,9 @@ for p in "${@}"; do
   if [ -f '/opt/homebrew/bin/convert' ]; then
     convert='/opt/homebrew/bin/convert'
   fi
+  if [ -f 'C:/Program Files/ImageMagick-7.1.1-Q16-HDRI/magick.exe' ]; then
+    convert='C:/Program Files/ImageMagick-7.1.1-Q16-HDRI/magick.exe'
+  fi
   if [ ! -f "$convert" ]; then
     echo -e "\033[1;31mERROR: Cannot find 'convert' program!\033[0m"
     echo "       Maybe when ImageMagick was installed you forgot to"

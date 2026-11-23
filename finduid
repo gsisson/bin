@@ -72,11 +72,13 @@ else
  # find a unique ID
  cd t:/Premiere.Pro.Work || o bitlocker || exit 1
  \ls ./\#* > find 2>/dev/null
+ cd t:/tmp/JD2.downloads || o bitlocker || exit 1
+ find . -type f > find.txt
  cd t:/recyclable/v      || o bitlocker || exit 1
  find . -type f > find.txt
   while true; do
     set -- $(r)
-    cat find.txt t:/Premiere.Pro.Work/find | grep -i "$1" > /dev/null 2>&1
+    cat find.txt t:/Premiere.Pro.Work/find t:/tmp/JD2.downloads/find.txt | grep -i "$1" > /dev/null 2>&1
     if [ $? != 0 ]; then
       ruby -e "print '$1'"
       ruby -e "print '$1'" | c

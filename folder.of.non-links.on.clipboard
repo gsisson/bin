@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+. ~/.bashrc
+n=$(p|sed -e 's|^.*#\([0-9][0-9][0-9][0-9][0-9][0-9]\)#.*|\1|')
+find $tr/v | grep -v '(lnk|PREMIERE.PRO)' | grep '/#'$n
+find $tr/v | grep -v '(lnk|PREMIERE.PRO)' | grep '/#'$n | sed -e 's:/#.*::' | uniq | c
+d=$(find $tr/v | grep -v '(lnk|PREMIERE.PRO)' | grep '/#'$n | sed -e 's:/#.*::' | uniq | head -1)
+echo $d
+echo -n $d | c

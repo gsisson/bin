@@ -35,6 +35,8 @@ done
 for f in "${@}"; do
   f="${f%.mov}"
   f="${f%.MOV}"
-  echo + ffmpeg $opts -deinterlace -i "$f.mov" "$outdir/$f.mp4"
-         ffmpeg $opts -deinterlace -i "$f.mov" "$outdir/$f.mp4"
+ #echo + ffmpeg $opts -deinterlace -i "$f.mov" "$outdir/$f.mp4"
+ #       ffmpeg $opts -deinterlace -i "$f.mov" "$outdir/$f.mp4"
+  echo + ffmpeg $opts -i "$f.mov" "$outdir/$f.mp4"
+         ffmpeg $opts -i "$f.mov" "$outdir/$f.mp4"
 done

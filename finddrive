@@ -5,21 +5,22 @@ wdir=$HOME/documents/home/data
 
 usage() {
   echo "finddrive <drive>..."
+  echo "  ex: finddrive p:"
   echo "existing files:"
-  echo $wdir/find.*.txt | cygdrivePathFix | sed -e 's:^:  :'
+  echo $wdir/find.*.txt | cygdrivePathFix | tr '[ ]' '\n' | sed -e 's:^:  :' 
 }
+
+if [ "$#" = 0 ]
+then
+  usage
+  exit 1
+fi
 
 if [ "$#" = 1 -a "$1" = '*' -o "$#" = 0 ]
 then
   cd $wdir
   set -- $(\ls -1 find.?.txt | cut -c6-6)
   cd -
-fi
-
-if [ "$#" = 0 ]
-then
-  usage
-  exit 1
 fi
 
 for drive in "$@"

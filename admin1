@@ -3,10 +3,13 @@
 . ~/.bashrc
 
 case $(basename $0) in
-  admin1)  start $HOME/usr/local/pc/lnk/mintty_admin/Mintty_1_Ctrl_Shift_U.lnk;;
-  admin2)  start $HOME/usr/local/pc/lnk/mintty_admin/Mintty_2_Ctrl_Shift_J.lnk;;
-  admin3)  start $HOME/usr/local/pc/lnk/mintty_admin/Mintty_3_Ctrl_Shift_N.lnk;;
-  *)       echo "ERROR: unknown argument to $(basename $0)" 1>&2; exit 1;;
+  admin0)        echo "(try admin1, admin2, or admin3)";;
+  admin1)        start $HOME/usr/local/pc/lnk/mintty_admin/Mintty_1a_Ctrl_Shift_U.lnk;;
+  admin|admin2)  start $HOME/usr/local/pc/lnk/mintty_admin/Mintty_2a_Ctrl_Shift_J.lnk;;
+  admin3)        start $HOME/usr/local/pc/lnk/mintty_admin/Mintty_3a_Ctrl_Shift_N.lnk;;
+  *)             echo "ERROR: unknown argument to $(basename $0)" 1>&2; exit 1;;
 esac
 
+sleep 1
+echo 
 

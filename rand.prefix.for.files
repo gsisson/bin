@@ -41,6 +41,7 @@ args.each do |arg|
   end
 end
 
+get_rid_if_already_done=true
 conflict=false
 if undo
   revs = args.select { |arg| arg =~ /^_[0-9][0-9][0-9][0-9][0-9]_/ }
@@ -50,6 +51,14 @@ if undo
     sleep 2
     exit 0
   end
+  revs.each do |arg|
+    new_arg=arg.sub(/^_[0-9][0-9][0-9][0-9][0-9]_/,'')
+    if File.exist?(new_arg) && new_arg != arg && get_rid_if_already_done == true
+      #puts "removing '#{arg}'..."
+      File.delete(arg)
+    end
+  end
+  revs = args.select { |arg| arg =~ /^_[0-9][0-9][0-9][0-9][0-9]_/ }
   revs.each do |arg|
     new_arg=arg.sub(/^_[0-9][0-9][0-9][0-9][0-9]_/,'')
     if File.exist?(new_arg)

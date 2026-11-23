@@ -29,6 +29,10 @@ echo "after sleeping for $time seconds"
 echo
 echo "sleep $time..."
 
+if [ $time = 0 ]; then
+  time=1
+fi
+
 sleep $time
 echo
 eval $cmd

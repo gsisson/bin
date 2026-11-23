@@ -83,15 +83,17 @@ else
   Run C:\cygwin64\home\gsisson\usr\local\pc\lnk\Mintty_3_Ctrl_Shift_N.lnk
 return
 
-;; does not work!!??!!??!! hmmm...
+;; this 1 (of 3) does not work!!??!!??!! hmmm...
 ^!+u::
 SetTitleMatchMode 2 ;match anywhere in title
 IfWinExist Mintty_1a_Ctrl_Shift_U
   WinActivate
 else
-  Run C:\cygwin64\home\gsisson\usr\local\pc\lnk\mintty_admin\Mintty_1a_Ctrl_Shift_U.lnk
+  Run C:\cygwin64\home\gsisson\usr\local\pc\lnk\mintty_admin
+  ;;Run C:\cygwin64\home\gsisson\usr\local\pc\lnk\mintty_admin\Mintty_1a_Ctrl_Shift_U.lnk
 return
 
+;; works okay
 ^!+j::
 SetTitleMatchMode 2 ;match anywhere in title
 IfWinExist Mintty_2a_Ctrl_Shift_J
@@ -100,6 +102,7 @@ else
   Run C:\cygwin64\home\gsisson\usr\local\pc\lnk\mintty_admin\Mintty_2a_Ctrl_Shift_J.lnk
 return
 
+;; works okay
 ^!+n::
 SetTitleMatchMode 2 ;match anywhere in title
 IfWinExist Mintty_3a_Ctrl_Shift_N
